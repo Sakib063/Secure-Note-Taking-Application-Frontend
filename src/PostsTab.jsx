@@ -78,7 +78,7 @@ export default function PostsTab({ user }) {
       </div>
 
       <div className="card">
-        <h2>Lookup Posts by User ID <span style={{ fontSize: '0.75rem', color: '#9ca3af', fontWeight: 400 }}>(aggregation $lookup)</span></h2>
+        <h2>Lookup Posts by User ID</h2>
         <form onSubmit={lookup} style={{ display: 'flex', gap: 8 }}>
           <input
             style={{ flex: 1, padding: '8px 12px', border: '1px solid #d1d5db', borderRadius: 6 }}
