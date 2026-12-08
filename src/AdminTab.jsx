@@ -139,7 +139,7 @@ export default function AdminTab() {
 
         {showGrouped && grouped && (
           <div style={{ marginBottom: 20, background: '#f9fafb', borderRadius: 6, padding: 16 }}>
-            <p style={{ marginBottom: 10, fontWeight: 600, fontSize: '0.85rem' }}>Users grouped by interest (aggregation $unwind → $group):</p>
+            <p style={{ marginBottom: 10, fontWeight: 600, fontSize: '0.85rem' }}>Users grouped by interest:</p>
             {grouped.map((g) => (
               <div key={g._id} style={{ marginBottom: 8 }}>
                 <span style={{ fontWeight: 600, fontSize: '0.88rem' }}>{g._id}</span>
