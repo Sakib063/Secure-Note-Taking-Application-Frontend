@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import AuthPage from './AuthPage';
 import UserDashboard from './UserDashboard';
 import AdminDashboard from './AdminDashboard';
+import AdminCreatePage from './AdminCreatePage';
 
 function getSavedUser() {
   try {
@@ -18,9 +19,12 @@ function getSavedUser() {
 export default function App() {
   const [user, setUser] = useState(getSavedUser);
 
+  const isAdminCreate = window.location.pathname === '/admin-create';
+
   const handleAuth = (u) => {
     localStorage.setItem('user', JSON.stringify(u));
     setUser(u);
+    window.history.pushState({}, '', '/');
   };
 
   const logout = () => {
@@ -28,6 +32,16 @@ export default function App() {
     localStorage.removeItem('user');
     setUser(null);
   };
+
+  if (isAdminCreate) {
+    if (user) {
+      window.history.replaceState({}, '', '/');
+      return user.role === 'admin'
+        ? <AdminDashboard user={user} onLogout={logout} />
+        : <UserDashboard user={user} onLogout={logout} />;
+    }
+    return <AdminCreatePage onAuth={handleAuth} />;
+  }
 
   if (!user) return <AuthPage onAuth={handleAuth} />;
 

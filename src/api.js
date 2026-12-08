@@ -4,7 +4,7 @@ function getToken() {
   return localStorage.getItem('token');
 }
 
-async function request(path, options = {}) {
+export async function request(path, options = {}) {
   const token = getToken();
   const res = await fetch(`${BASE}${path}`, {
     headers: {

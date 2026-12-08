@@ -15,7 +15,7 @@ export default function AdminDashboard({ user, onLogout }) {
   return (
     <div className="admin-layout">
       <aside className="sidebar">
-        <div className="sidebar-brand">📝 NoteApp</div>
+        <div className="sidebar-brand">NoteApp</div>
         <div className="sidebar-role">Admin Panel</div>
         <nav className="sidebar-nav">
           {NAV.map((n) => (
