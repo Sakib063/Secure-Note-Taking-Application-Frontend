@@ -82,12 +82,12 @@ export default function PostsTab({ user }) {
         <form onSubmit={lookup} style={{ display: 'flex', gap: 8 }}>
           <input
             style={{ flex: 1, padding: '8px 12px', border: '1px solid #d1d5db', borderRadius: 6 }}
-            placeholder="Paste a User ID…"
+            placeholder="Search User ID or Name"
             value={lookupId}
             onChange={(e) => setLookupId(e.target.value)}
             required
           />
-          <button className="btn-ghost">Fetch</button>
+          <button className="btn-ghost">Search</button>
         </form>
         {lookupResult && (
           <div style={{ marginTop: 16 }}>
@@ -118,7 +118,7 @@ export default function PostsTab({ user }) {
               <div className="info">
                 <h3>{p.title}</h3>
                 <p>{p.content}</p>
-                <p style={{ marginTop: 4, color: '#9ca3af', fontSize: '0.75rem' }}>By: {p.userId}</p>
+                <p style={{ marginTop: 4, color: '#9ca3af', fontSize: '0.75rem' }}>By: {p.userId?.name}</p>
               </div>
             </div>
           ))
