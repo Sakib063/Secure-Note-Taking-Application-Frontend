@@ -93,9 +93,9 @@ export default function NotesTab({ user }) {
               <div className="info">
                 <h3>{n.title}</h3>
                 <p>{n.content}</p>
-                {user.role === 'admin' && <p style={{ marginTop: 4, color: '#9ca3af', fontSize: '0.75rem' }}>User: {n.userId}</p>}
+                {user.role === 'admin' && <p style={{ marginTop: 4, color: '#9ca3af', fontSize: '0.75rem' }}>By: {n.userId?.name || n.userId}</p>}
               </div>
-              {(user.role === 'admin' || n.userId === user.id) && (
+              {(user.role === 'admin' || (n.userId?._id || n.userId) === user.id) && (
                 <div className="actions">
                   <button className="btn-ghost btn-sm" onClick={() => startEdit(n)}>Edit</button>
                   <button className="btn-danger btn-sm" onClick={() => remove(n._id)}>Delete</button>
